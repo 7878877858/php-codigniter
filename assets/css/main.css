@@ -1,0 +1,581 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #20a7db;
+    --secondary-color: #1b1464;
+    /* --light-blue: #7f8286; */
+    --light-blue: #eff6ff;
+    --light-gray: #f6f7f8;
+    /* --light-blue: #000000; */
+    --gold-color: #dbaf3e;
+    --gold-border: #000;
+    --navbar-height: 68px;
+    --dark-blue: #000530;
+
+}
+
+body {
+    background-color: #ffffff;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+    /* position: relative; */
+}
+
+main {
+    min-height: var(--navbar-height);
+}
+
+section {
+    /* min-height: calc(80vh - var(--navbar-height)); */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.text-secondary {
+    color: var(--secondary-color);
+}
+
+.text-ellipsis-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.bg-primary{
+    background: linear-gradient(#20a7db, #0184b7);
+}
+
+/* -------------------- QR Code Start -------------------- */
+.qr_code {
+    position: fixed;
+    bottom: 16px;
+    right: 24px;
+    border-radius: 19px;
+    box-shadow: #00000059 0 5px 15px;
+    z-index: 100;
+    transition: all 0.4s ease-in-out;
+}
+
+.qr_code.hide {
+    opacity: 0;
+    transform: translateY(100%);
+    transition: all 0.4s ease-in-out;
+}
+
+.animZoomIn:hover {
+    transform: scale(1.03);
+    transition: .3s;
+}
+
+.qr_code .model {
+    background: linear-gradient(0deg, rgb(0, 0, 0), rgba(0, 0, 0, .8)), linear-gradient(0deg, #DCDCDC, #DCDCDC);
+    border: 1px solid #DCDCDC;
+    border-radius: 19px;
+    padding: 18px 0 2px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.qr_code .model .qr_code_img {
+    padding: 7px;
+    background: #fff;
+    border-radius: 10px;
+    width: 128px;
+    height: 128px;
+}
+
+.qr_code .model_content {
+    display: flex;
+    border-radius: 8px;
+    padding: 14px 20px;
+    font-weight: 500;
+    align-items: center;
+    cursor: pointer;
+    border: none;
+    background-color: transparent;
+    font-size: 12px;
+    color: #fff;
+}
+
+.qr_code .model_content a {
+    text-decoration: none;
+}
+
+.qr_code .model_content a img {
+    width: auto;
+    height: 12px !important;
+}
+
+/* -------------------- QR Code End -------------------- */
+
+/* -------------------- navbar Start -------------------- */
+
+.sticky {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1;
+}
+
+.navbar-brand {
+    width: inherit;
+    max-width: 315px;
+}
+
+@media (max-width: 991px) {
+    .navbar-brand {
+        width: min-content;
+    }
+}
+
+/* -------------------- navbar End -------------------- */
+
+/* -------------------- hero Section Start -------------------- */
+.hero {
+    min-height: calc(100vh - 114px);
+    margin-top: 114px;
+}
+
+.hero .bg-hero {
+    border-radius: 24px;
+    background: url('./../image/hero_bg.png') center center no-repeat fixed;
+    background-size: cover;
+}
+
+.hero .model_img {
+    max-height: 50vh;
+}
+
+@media (max-width: 991px) {
+
+    .hero {
+        min-height: auto;
+    }
+
+    .hero .bg-hero {
+        min-height: calc(100vh - 114px);
+        padding: 0px 16px 0 16px;
+        height: -webkit-fill-available;
+        border-radius: 0px;
+        max-width: 100%;
+    }
+}
+
+/* -------------------- hero Section End -------------------- */
+
+/* -------------------- Recharge & Utility Bill Payment Section Start -------------------- */
+
+#services_container {
+    background: var(--light-blue);
+    border-radius: 24px;
+    padding: 0px 12px 24px 12px;
+}
+
+.service-card {
+    background: white;
+    border-radius: 16px;
+    padding: 16px 8px;
+    margin: 0px auto;
+    text-align: center;
+    transition: transform 0.3s ease;
+    box-shadow: 0 .125rem .25rem rgba(0, 0, 0, .075);
+    height: 100%;
+    max-width: 120px;
+    cursor: pointer;
+}
+
+.service-card:hover {
+    transform: translateY(-0.25rem);
+    box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .075);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+
+    .service-card {
+        padding: 16px 8px;
+    }
+}
+
+/* -------------------- Recharge & Utility Bill Payment Section End -------------------- */
+
+/* -------------------- Article / Features Start: scroll horizontally with mouse wheel - pause vertical scroll while scrolling horizontally -------------------- */
+
+.article-main {
+    overflow-x: hidden;
+    display: flex;
+    gap: 64px;
+    position: sticky;
+    top: 0;
+}
+
+.article-section {
+    min-width: 100%;
+    min-height: calc(100vh - 178px);
+    display: flex;
+    justify-content: start;
+    align-items: center;
+}
+
+.article-bg {
+    background: #1b1464;
+    color: #ffffff;
+    border-radius: 24px;
+    width: 100%;
+    margin: 146px 0;
+    min-height: calc(100vh - 178px);
+}
+
+.operator-img {
+    width: 52px;
+    height: 52px;
+}
+
+.operator-img-mobile {
+    max-height: 70vh;
+}
+
+@media (max-width: 768px) {
+
+    .article-section {
+        min-height: calc(100vh - 146px);
+    }
+
+    .article-bg {
+        margin: 130px 0;
+        min-height: calc(100vh - 146px);
+    }
+
+    .operator-img {
+        width: 45px;
+        height: 45px;
+    }
+}
+
+/* -------------------- Article / Features End: scroll horizontally with mouse wheel - pause vertical scroll while scrolling horizontally -------------------- */
+
+/* -------------------- Gift Card Section Start -------------------- */
+
+.giftcard_section {
+    height: auto;
+}
+
+/* Container for the entire carousel */
+.giftcard_section .multi-carousel-container {
+    cursor: grab;
+    margin: 0 auto;
+    max-width: 100%;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Cursor styles for dragging */
+.giftcard_section .multi-carousel-container.dragging,
+#multiCarousel.dragging {
+    cursor: grabbing;
+}
+
+/* Wrapper for all slides */
+.giftcard_section .multi-carousel-inner {
+    display: flex;
+    transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Individual slide */
+.giftcard_section .multi-carousel-item,
+.giftcard_section .clone {
+    box-sizing: border-box;
+    flex: 0 0 33.33%;
+    padding: 0 5px;
+    position: relative;
+}
+
+/* Control buttons */
+.giftcard_section .multi-carousel-control-prev,
+.giftcard_section .multi-carousel-control-next {
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.5);
+    border: none;
+    border-radius: 50%;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    height: 40px;
+    justify-content: center;
+    position: absolute;
+    text-decoration: none;
+    top: 50%;
+    transform: translateY(-50%);
+    transition: background-color 0.3s ease;
+    width: 40px;
+    z-index: 10;
+}
+
+.giftcard_section .multi-carousel-control-prev:hover,
+.giftcard_section .multi-carousel-control-next:hover {
+    background-color: rgba(0, 0, 0, 0.7);
+}
+
+.giftcard_section .multi-carousel-control-prev {
+    left: 10px;
+}
+
+.giftcard_section .multi-carousel-control-next {
+    right: 10px;
+}
+
+/* Image container with dynamic height */
+.giftcard_section .img-container {
+    border-radius: 1.5rem;
+    /* height: var(--carousel-height, 80vh); */
+    overflow: hidden;
+    position: relative;
+}
+
+/* Image styling */
+.giftcard_section .img-container img,
+#carouselInner img {
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    pointer-events: none;
+    user-drag: none;
+    aspect-ratio: 500/323;
+    width: 100%;
+    -webkit-user-drag: none;
+    transition: transform 0.3s ease;
+}
+
+.giftcard_section .img-container:hover img {
+    transform: translateZ(0) scale(1.02);
+}
+
+/* Carousel cursor styling */
+#multiCarousel {
+    cursor: grab;
+    touch-action: pan-y;
+}
+
+/* Disable text selection during drag */
+#multiCarousel.dragging {
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* Responsive adjustments for screens smaller than 720px (45em) */
+@media (max-width: 45em) {
+
+    .giftcard_section .multi-carousel-item,
+    .giftcard_section .clone {
+        flex: 0 0 50%;
+    }
+}
+
+@media (max-width: 425px) {
+
+    .giftcard_section .multi-carousel-item,
+    .giftcard_section .clone {
+        flex: 0 0 100%;
+    }
+}
+
+/* -------------------- Gift Card Section End -------------------- */
+
+/* -------------------- Shopping Start -------------------- */
+
+.card-img-top {
+    aspect-ratio: 1/1;
+    max-height: 300px;
+    max-width: 300px;
+    margin: 0 auto;
+}
+
+/* -------------------- Shopping End -------------------- */
+
+/* -------------------- Travel Smart Start -------------------- */
+
+.travel_smart_container {
+    background: var(--light-blue);
+    border-radius: 24px;
+}
+
+.travel_smart_container .bus-card {
+    min-width: 100px;
+    margin: 0px 0px 0px 0px;
+}
+
+.travel_smart_container .bus-img {
+    border-radius: 0px 24px 24px 0px;
+    max-height: 450px;
+}
+
+/* -------------------- Travel Smart End -------------------- */
+
+/* -------------------- Gold Membership Start -------------------- */
+
+.border-gold {
+    background: linear-gradient(180deg, #DBAF3E 0%, #FFE8AC 100%);
+    border-radius: 24px;
+    padding: 6px;
+    box-sizing: border-box;
+}
+
+.bg-dark-blue {
+    background-color: var(--dark-blue);
+    border-radius: 18px;
+}
+
+.gold_coin {
+    max-width: 84px;
+    max-height: 84px;
+}
+
+.text-gold {
+    color: var(--gold-color);
+}
+
+/* -------------------- Gold Membership End -------------------- */
+
+/* -------------------- About Us Start -------------------- */
+
+.comment_user_img {
+    width: 100%;
+    max-width: 40px;
+    height: 100%;
+    max-height: 40px;
+    border-radius: 50%;
+    margin-top: 0px;
+}
+
+.comment_card {
+    /* background: var(--light-blue); */
+    background: white;
+    border-radius: 36px 16px 16px 16px;
+    padding: 16px;
+}
+
+#testimonials_container .rating {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 0;
+}
+
+#testimonials_container .rating i {
+    color: #ffd700;
+    font-size: 18px;
+}
+
+#testimonials_container .rating i.far {
+    color: #ddd;
+}
+
+#testimonials_container .rating-value {
+    margin-left: 8px;
+    font-weight: bold;
+    color: #666;
+}
+
+/* -------------------- About Us End -------------------- */
+
+/* -------------------- Footer Start -------------------- */
+
+.footer_bg {
+    /* height: calc(100vh); */
+    background: url('./../image/footer_bg.png') center center no-repeat fixed;
+    background-size: cover;
+    padding: 70px 0px 0px 0px;
+}
+
+.links a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.social_links {
+    display: flex;
+    align-items: center;
+    justify-content: start;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.social_item {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    color: var(--secondary-color);
+    text-decoration: none;
+}
+
+.links {
+    gap: 32px;
+}
+
+.links div {
+    max-width: 200px;
+}
+
+.app_store_img,
+.play_store_img {
+    width: 100%;
+    max-width: 128px;
+    height: 100%;
+    max-height: 128px;
+    margin-top: 0px;
+}
+
+@media (max-width: 768px) {
+    .social_links {
+        justify-content: center;
+    }
+
+    .links {
+        gap: 16px;
+    }
+
+    .links div {
+        max-width: 100%;
+    }
+}
+
+/* -------------------- Footer End -------------------- */
+
+/* -------------------- other pages Start -------------------- */
+
+.other {
+    background: var(--light-gray);
+    color: rgba(33, 37, 41, 0.75);
+}
+
+.other_section {
+    min-height: calc(80vh - var(--navbar-height));
+    padding: var(--navbar-height) 0px 0px 0px;
+    border-radius: 24px;
+}
+
+.accordion-item .accordion-header .accordion-button {
+    background: none !important;
+}
+
+.accordion-item .accordion-header .accordion-button:focus {
+    border-bottom: 1px solid #DEE2E6;
+    border-top: 1px solid #DEE2E6;
+    outline: 5px solid #FFFFFF;
+    background: none !important;
+}
+
+/* -------------------- other pages End -------------------- */
